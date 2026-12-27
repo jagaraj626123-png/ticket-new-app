@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMax - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h1>🎬 CineMax</h1>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#movies">Movies</a></li>
+            <li><a href="#booking">Booking</a></li>
+        </ul>
+
+        <button onclick="showBookings()">My Bookings</button>
+    </nav>
+</header>
+
+<section class="hero"
+ id="home">
+    <div>
+        <h2>Experience Movies Like Never Before</h2>
+        <p>Book your favourite movie tickets online.</p>
+        <a href="#movies" class="hero-btn">Explore Movies</a>
+    </div>
+</section>
+
+<section class="movies" id="movies">
+    <h2>Now Showing</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search movies..."
+        oninput="searchMovies()"
+    >
+
+    <div class="movie-container" id="movieContainer"></div>
+</section>
+
+<section class="booking" id="booking">
+    <h2>Book Your Tickets</h2>
+
+    <div class="booking-form">
+
+        <label>Select Movie</label>
+        <select id="movieSelect">
+            <option value="">Choose Movie</option>
+        </select>
+
+        <label>Select Theatre</label>
+        <select id="theatre">
+            <option value="PVR Cinemas">PVR Cinemas</option>
+            <option value="INOX Cinemas">INOX Cinemas</option>
+            <option value="Local Cinema">Local Cinema</option>
+        </select>
+
+        <label>Select Date</label>
+        <input type="date" id="date">
+
+        <label>Select Show Time</label>
+        <select id="showTime">
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="1:30 PM">1:30 PM</option>
+            <option value="6:00 PM">6:00 PM</option>
+            <option value="9:30 PM">9:30 PM</option>
+        </select>
+
+        <h3>Select Your Seats</h3>
+
+        <div class="screen">SCREEN</div>
+
+        <div class="seat-container" id="seats"></div>
+
+        <p>
+            Selected Seats:
+            <span id="selectedSeats">None</span>
+        </p>
+
+        <h3>Total Amount: ₹<span id="total">0</span></h3>
+
+        <label>Your Name</label>
+        <input type="text" id="customerName" placeholder="Enter your name">
+
+        <label>Mobile Number</label>
+        <input type="tel" id="phone" placeholder="Enter mobile number">
+
+        <button onclick="bookTickets()" class="book-btn">
+            Confirm Booking
+        </button>
+
+    </div>
+</section>
+
+<div class="modal" id="confirmation">
+    <div class="modal-content">
+        <h2>🎉 Booking Successful!</h2>
+        <div id="ticketDetails"></div>
+        <button onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<footer>
+    <h2>🎬 CineMax</h2>
+    <p>© 2026 CineMax. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
